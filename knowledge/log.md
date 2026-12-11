@@ -995,7 +995,7 @@ First change of the 0.6.6 presentation-layer rationalization.
   warms `/v1/models`). Added
   [dashboard-model-catalog](decisions/dashboard-model-catalog.md) +
   `index.md` row; updated
-  [dashboard](../architecture/dashboard.md).
+  [dashboard](architecture/dashboard.md).
 
 ## [2026-08-09] decision — dual dashboard theme supersedes dark-only
 
@@ -1014,7 +1014,7 @@ First change of the 0.6.6 presentation-layer rationalization.
   the toggle adds an attribute-set `<html>` change and no new sink.
 - Amended [dashboard-operator-console-redesign](decisions/dashboard-operator-console-redesign.md)
   with a superseding amendment; updated
-  [dashboard](../architecture/dashboard.md) and `index.md`; `cargo build` clean.
+  [dashboard](architecture/dashboard.md) and `index.md`; `cargo build` clean.
 
 ## [2026-07-28] ingest — prepare v0.6.5 maintenance release
 
