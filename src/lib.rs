@@ -391,6 +391,7 @@ async fn api_dashboard_now(
 /// Gate the operator-queue surface. Permissions re-checked from the live
 /// store: a session whose user was deleted mid-flight gets a stale-session
 /// response, and any non-admin role is denied outright.
+#[allow(clippy::result_large_err)] // upstream: Err(Response) is large by design; boxing would ripple through callers
 fn operator_check(state: &AppState, username: &str) -> Result<(), Response> {
     let role = state.store.lock().unwrap().user(username).map(|u| u.role);
     match role {

@@ -517,6 +517,7 @@ fn upstream_request(
 /// setup-required gate, the in-flight cap, client-key auth, and deadline
 /// parsing. The in-flight guard is returned with the success value so the
 /// streaming path can move it into its spawned task.
+#[allow(clippy::result_large_err)] // upstream: Err(Response) is large by design; boxing would ripple through callers
 async fn shared_guard(
     state: &Arc<AppState>,
     cfg: &Config,
@@ -2265,7 +2266,7 @@ async fn catalog(
         }
     }
     let deadline = Instant::now() + Duration::from_secs(30);
-    let Some(slot) = reserve_slot(&state, cfg.heartbeat, deadline, None, || true).await else {
+    let Some(slot) = reserve_slot(state, cfg.heartbeat, deadline, None, || true).await else {
         return Err(CatalogError::Unavailable(state.pool().len()));
     };
     match fetch_models(&state.http, &cfg.base_url, &slot.key).await {
