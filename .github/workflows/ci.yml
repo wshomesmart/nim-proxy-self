@@ -161,7 +161,7 @@ jobs:
         run: |
           python3 scripts/check_agent_guide.py --selftest
           python3 scripts/check_agent_guide.py
-      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master (toolchain via input)
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (toolchain via input)
         if: >-
           github.event_name != 'pull_request' ||
           github.base_ref == 'main' ||
@@ -359,7 +359,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master (toolchain via input)
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (toolchain via input)
         with:
           toolchain: stable
           components: llvm-tools-preview
@@ -401,7 +401,7 @@ jobs:
       # minimum, not stable. Keep this toolchain in lockstep with
       # `rust-version` in Cargo.toml.
       - run: rm rust-toolchain.toml
-      - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master (toolchain via input)
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (toolchain via input)
         with:
           toolchain: "1.87"
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
