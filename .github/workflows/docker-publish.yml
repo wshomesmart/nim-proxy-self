@@ -19,5 +19,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/wshomesmart/nim-proxy:latest
-            ghcr.io/wshomesmart/nim-proxy:0.6.6-fix1
+            ghcr.io/wshomesmart/nim-proxy-self:latest
+            ghcr.io/wshomesmart/nim-proxy-self:0.6.6-fix1
