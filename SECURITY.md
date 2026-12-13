@@ -19,7 +19,7 @@ patched — upgrade to the newest `0.6.x` tag.
 **Please do not open a public issue for security problems.**
 
 Open a private report through GitHub's
-[Security Advisories](https://github.com/miztertea/nim-proxy/security/advisories/new)
+[Security Advisories](https://github.com/wshomesmart/nim-proxy-self/security/advisories/new)
 ("Report a vulnerability"). This keeps the details confidential until a fix
 ships, and it is the only reporting channel — no email is monitored for this
 project.
@@ -69,9 +69,10 @@ reasoning behind the current defenses is documented in the knowledge base:
   anti-framing/anti-sniffing headers.
 
 - **Supply chain / release integrity.** Every GitHub Actions step is pinned to
-  a full commit SHA (Dependabot keeps pins fresh); every CI/release job runs
+  a full commit SHA (pins are maintained by hand; Dependabot version updates
+  are disabled in this fork); every CI/release job runs
   [`step-security/harden-runner`](https://github.com/step-security/harden-runner)
-  egress monitoring; an [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/miztertea/nim-proxy)
+  egress monitoring; an [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/wshomesmart/nim-proxy-self)
   workflow scores the posture weekly (badge in the README). CodeQL scans the
   Rust source on every change; the workflows themselves are linted by
   `actionlint` + `zizmor` in CI; PRs that introduce a known-vulnerable crate
@@ -117,7 +118,7 @@ reasoning behind the current defenses is documented in the knowledge base:
 - Rate-limit abuse of your own NVIDIA keys, or NVIDIA-side terms-of-service
   questions — those are between you and NVIDIA.
 - Vulnerabilities in third-party dependencies already flagged by `cargo-deny`
-  (CI runs it on every PR, plus a weekly scheduled advisories audit); report
+  (a weekly scheduled advisories audit runs in this fork); report
   those upstream, though a note is still welcome.
 
 Thank you for helping keep nim-proxy and its users safe.

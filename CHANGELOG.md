@@ -7,8 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.7] - 2026-12-13
+
 ### Added
 
+- Simplified Chinese (`zh-CN`) dashboard catalog with a sidebar language
+  switch. Repository-owned labels are localized; model ids, client names,
+  metric names, and API values pass through untouched.
+- Operator request-queue surface with admin termination, a model catalog tab,
+  and a dual-theme dashboard refresh.
+- A Cloudflare Containers deployment option persisting proxy state in R2
+  (`deploy/cloudflare/`).
 - Opt-in model racing for `POST /v1/chat/completions`: same-model request
   copies, optional delayed hedges, and first-meaningful-delta streaming. Each
   candidate uses the existing RPM dispatcher and model governor. Losers are
@@ -787,7 +796,8 @@ Initial rate-limit-aware proxy.
 - **Distroless image**: a static musl binary shipped `FROM scratch` (~3.5 MB,
   TLS roots compiled in), running non-root with hardened compose defaults.
 
-[Unreleased]: https://github.com/miztertea/nim-proxy/compare/v0.6.6...HEAD
+[Unreleased]: https://github.com/wshomesmart/nim-proxy-self/compare/v0.6.7...HEAD
+[0.6.7]: https://github.com/wshomesmart/nim-proxy-self/releases/tag/v0.6.7
 [0.6.6]: https://github.com/miztertea/nim-proxy/compare/v0.6.5...v0.6.6
 [0.6.5]: https://github.com/miztertea/nim-proxy/compare/v0.6.4...v0.6.5
 [0.6.4]: https://github.com/miztertea/nim-proxy/compare/v0.6.3...v0.6.4

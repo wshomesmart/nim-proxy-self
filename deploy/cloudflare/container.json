@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.cloudflare.com/container/v1",
   "name": "nim-proxy",
-  "image": "docker.io/bkgzigh/nim-proxy:latest",
+  "image": "ghcr.io/wshomesmart/nim-proxy-self:latest",
   "port": 8000,
   "protocol": "http",
   "env": {
