@@ -1,11 +1,11 @@
 [package]
 name = "nim-proxy"
-version = "0.6.6"
+version = "0.6.7"
 edition = "2021"
 description = "Rate-limit-aware OpenAI-compatible proxy for NVIDIA NIM with multi-key load balancing"
 license = "MIT"
-repository = "https://github.com/miztertea/nim-proxy"
-homepage = "https://github.com/miztertea/nim-proxy"
+repository = "https://github.com/wshomesmart/nim-proxy-self"
+homepage = "https://github.com/wshomesmart/nim-proxy-self"
 readme = "README.md"
 # Measured with `cargo msrv find` and verified with --all-targets; CI's
 # `msrv` job builds with exactly this toolchain so the claim can't rot.

@@ -7,16 +7,36 @@
 **A tiny, rate-limit-aware OpenAI-compatible proxy for the [NVIDIA NIM API](https://build.nvidia.com).**
 One job: obey the NIM speed limit so your client never sees it.
 
-[![CI](https://github.com/miztertea/nim-proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/miztertea/nim-proxy/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/miztertea/nim-proxy)](https://github.com/miztertea/nim-proxy/releases/latest)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/miztertea/nim-proxy/badge)](https://scorecard.dev/viewer/?uri=github.com/miztertea/nim-proxy)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13484/badge)](https://www.bestpractices.dev/projects/13484)
+[![CI](https://github.com/wshomesmart/nim-proxy-self/actions/workflows/ci.yml/badge.svg)](https://github.com/wshomesmart/nim-proxy-self/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wshomesmart/nim-proxy-self)](https://github.com/wshomesmart/nim-proxy-self/releases/latest)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/wshomesmart/nim-proxy-self/badge)](https://scorecard.dev/viewer/?uri=github.com/wshomesmart/nim-proxy-self)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Container: GHCR](https://img.shields.io/badge/container-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/miztertea/nim-proxy/pkgs/container/nim-proxy)
+[![Container: GHCR](https://img.shields.io/badge/container-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/wshomesmart/nim-proxy-self/pkgs/container/nim-proxy-self)
 
 <img src="docs/assets/dashboard-overview.png" alt="The nim-proxy dashboard: Overview tab" width="850">
 
 </div>
+
+> **Self-maintained fork.** This repository continues
+> [miztertea/nim-proxy](https://github.com/miztertea/nim-proxy) — whose `main`
+> has been quiet since August 2026 — on top of its unreleased v0.6.6
+> foundation, and adds:
+>
+> - Opt-in **model racing**: same-model request copies with optional delayed
+>   hedges, first meaningful delta wins.
+> - An Anthropic-compatible `POST /v1/messages` bridge (Claude Code native),
+>   with in-gateway `web_search` execution.
+> - Request-queue administration, a model catalog tab, and a dual-theme
+>   dashboard.
+> - A Simplified Chinese (`zh-CN`) dashboard locale with a sidebar language
+>   switch.
+> - A Cloudflare Containers + R2 deployment option (`deploy/cloudflare/`).
+>
+> The published image is `ghcr.io/wshomesmart/nim-proxy-self` (multi-arch,
+> cosign-signed, `latest` plus version tags). Coming from upstream v0.6.5?
+> Back up your data volume first and read the v0.6.6 upgrade notes in
+> [CHANGELOG.md](CHANGELOG.md) — v0.6.6 intentionally resets dashboard
+> history.
 
 ---
 
@@ -46,7 +66,7 @@ This tool is **not** designed to circumvent NVIDIA's terms of service. It maximi
 
 ```sh
 docker run -d --name nim-proxy -p 127.0.0.1:8000:8000 -v nim-proxy-data:/data \
-  ghcr.io/miztertea/nim-proxy:latest
+  ghcr.io/wshomesmart/nim-proxy-self:latest
 ```
 
 With a checkout you can use compose (`docker compose up -d`), build from source (`docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build`), or skip Docker entirely (`cargo run --release`). The `.env` file is optional and holds only container-level vars — see [Configuration](#configuration).
@@ -280,7 +300,7 @@ contract is NVIDIA NIM's, and nim-proxy passes it through.
 
 ### Supply chain
 
-The build and release path is hardened to the OpenSSF baseline (scored weekly by the [Scorecard badge](https://scorecard.dev/viewer/?uri=github.com/miztertea/nim-proxy) above): every GitHub Actions step is SHA-pinned, CI runs **CodeQL** static analysis, workflow linting (`actionlint` + `zizmor`), dependency review, and `cargo-deny` (advisories on every PR plus a weekly audit), and the untrusted-byte parsers are **fuzzed** weekly. Releases are signed with keyless [cosign](https://docs.sigstore.dev/): the multi-arch image carries a signature, SLSA build provenance, and an SPDX SBOM, and the downloadable tarballs + SBOM each ship a `.sigstore.json` bundle you can check with `cosign verify-blob` (the exact command is in every release's notes). Published `v*` tags are protected against retagging.
+The build and release path is hardened to the OpenSSF baseline (scored weekly by the [Scorecard badge](https://scorecard.dev/viewer/?uri=github.com/wshomesmart/nim-proxy-self) above): every GitHub Actions step is SHA-pinned, CI runs **CodeQL** static analysis, workflow linting (`actionlint` + `zizmor`), dependency review, and a weekly scheduled `cargo-deny` advisories audit, and the untrusted-byte parsers are **fuzzed** weekly. Releases are signed with keyless [cosign](https://docs.sigstore.dev/): the multi-arch image carries a signature, SLSA build provenance, and an SPDX SBOM, and the downloadable tarballs + SBOM each ship a `.sigstore.json` bundle you can check with `cosign verify-blob` (the exact command is in every release's notes). Published `v*` tags are protected against retagging.
 
 ## Operations
 
@@ -402,7 +422,7 @@ The `knowledge/` directory holds the project's long-term memory — design decis
 - **Security** — report vulnerabilities privately via
   [SECURITY.md](SECURITY.md), never in a public issue.
 - **Support** — questions go to
-  [Discussions](https://github.com/miztertea/nim-proxy/discussions); see
+  [Discussions](https://github.com/wshomesmart/nim-proxy-self/discussions); see
   [SUPPORT.md](SUPPORT.md) for the routing map.
 
 ## License
