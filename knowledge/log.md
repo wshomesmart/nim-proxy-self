@@ -6,6 +6,17 @@ description: Append-only record of ingests, decisions, and maintenance passes.
 
 # Log
 
+## [2026-12-15] fix — run cargo-deny on every CI event
+
+The scheduled advisories audit could remain green between pushes even when a new
+RustSec advisory or lockfile regression appeared. CI now runs the same pinned
+`cargo-deny-action` as `check all` on every successful change-routed PR and
+push, covering advisories, bans, licenses, and sources against the committed
+lockfile and existing `deny.toml`; no policy or ignore list changed. Actionlint
+1.7.12, `git diff --check`, `cargo fmt --check`, and an independent review
+passed. See the [test strategy](testing/test-strategy.md) and the
+[audit workflow](../.github/workflows/audit.yml).
+
 ## [2026-10-15] runbook — separate new-api ordinary and racing channels
 
 The [new-api runbook](ops/new-api-integration.md) records the verified two-group
