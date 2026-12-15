@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.8] - 2026-12-15
+
+### Added
+
+- Every PR and push to `main` now runs `cargo-deny check all`, covering
+  RustSec advisories, dependency bans, licenses, and source policy before merge.
+
+### Security
+
+- Updated `rustls`, `rustls-webpki`, `webpki-roots`, `tokio`, `url`,
+  `serde_json`, the `serde` family, and `pin-project-lite` to versions that
+  resolve the current RustSec advisories and yanked-crate policy violations.
+
 ## [0.6.7] - 2026-12-13
 
 ### Added
@@ -796,8 +809,9 @@ Initial rate-limit-aware proxy.
 - **Distroless image**: a static musl binary shipped `FROM scratch` (~3.5 MB,
   TLS roots compiled in), running non-root with hardened compose defaults.
 
-[Unreleased]: https://github.com/wshomesmart/nim-proxy-self/compare/v0.6.7...HEAD
-[0.6.7]: https://github.com/wshomesmart/nim-proxy-self/releases/tag/v0.6.7
+[Unreleased]: https://github.com/wshomesmart/nim-proxy-self/compare/v0.6.8...HEAD
+[0.6.8]: https://github.com/wshomesmart/nim-proxy-self/releases/tag/v0.6.8
+[0.6.7]: https://github.com/wshomesmart/nim-proxy-self/compare/v0.6.7...v0.6.8
 [0.6.6]: https://github.com/miztertea/nim-proxy/compare/v0.6.5...v0.6.6
 [0.6.5]: https://github.com/miztertea/nim-proxy/compare/v0.6.4...v0.6.5
 [0.6.4]: https://github.com/miztertea/nim-proxy/compare/v0.6.3...v0.6.4

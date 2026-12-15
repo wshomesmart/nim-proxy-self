@@ -2946,7 +2946,7 @@
       "to": 1700003600,
       "totals": []
     },
-    "version": "0.6.7"
+    "version": "0.6.8"
   },
   "dashboard-now-one-key": {
     "auth": true,
@@ -3733,7 +3733,7 @@
       "to": 1700003600,
       "totals": []
     },
-    "version": "0.6.7"
+    "version": "0.6.8"
   },
   "dashboard-now-open-auth": {
     "auth": false,
@@ -4521,7 +4521,7 @@
       "to": 1700003600,
       "totals": []
     },
-    "version": "0.6.7"
+    "version": "0.6.8"
   },
   "dashboard-now-partial": {
     "auth": true,
@@ -5309,7 +5309,7 @@
       "to": 1700003600,
       "totals": []
     },
-    "version": "0.6.7"
+    "version": "0.6.8"
   },
   "dashboard-one-hour-window": {
     "config_revision": 7,

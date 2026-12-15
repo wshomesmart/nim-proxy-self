@@ -6,6 +6,14 @@ description: Append-only record of ingests, decisions, and maintenance passes.
 
 # Log
 
+## [2026-12-15] ingest — prepare v0.6.8 release metadata
+
+Promoted the security dependency and supply-chain CI notes from Unreleased
+into v0.6.8. Synchronized `Cargo.toml`, `Cargo.lock`, generated OpenAPI,
+Rust-owned UI fixtures, and the changelog comparison links; runtime behavior
+is unchanged. The release reuses the existing tag-driven workflow described by
+the [release runbook](ops/release.md) and [changelog](../CHANGELOG.md).
+
 ## [2026-12-15] fix — run cargo-deny on every CI event
 
 The scheduled advisories audit could remain green between pushes even when a new
