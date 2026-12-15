@@ -6,6 +6,16 @@ description: Append-only record of ingests, decisions, and maintenance passes.
 
 # Log
 
+## [2026-12-15] ingest — prepare v0.6.9 release metadata
+
+Promoted the SBOM scan/gate and identity-reference fixes from Unreleased
+into v0.6.9. Synchronized `Cargo.toml`, `Cargo.lock`, generated OpenAPI,
+Rust-owned UI fixtures, and the changelog comparison links; the only runtime
+change is the boot banner and dashboard version string. The release reuses
+the tag-driven workflow described by the [release runbook](ops/release.md);
+its new publish-gate will, for the first time, assert the shipped SBOM's
+root digest against the published amd64 manifest.
+
 ## [2026-12-15] fix — pin the SBOM scan, gate the root digest, retire stale upstream references
 
 Independent release verification found that the v0.6.7 and v0.6.8 release-page
