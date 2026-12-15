@@ -11,7 +11,7 @@
       "name": "MIT",
       "url": "https://github.com/wshomesmart/nim-proxy-self/blob/main/LICENSE"
     },
-    "version": "0.6.8"
+    "version": "0.6.9"
   },
   "paths": {
     "/api/config": {

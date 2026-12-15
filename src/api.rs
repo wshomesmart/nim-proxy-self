@@ -2001,7 +2001,7 @@ mod tests {
                     Vec::new()
                 },
             },
-            version: "0.6.8".into(),
+            version: "0.6.9".into(),
         }
     }
 
