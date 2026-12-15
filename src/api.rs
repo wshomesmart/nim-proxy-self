@@ -531,8 +531,8 @@ impl Modify for SecurityAddon {
                        the upstream's, not nim-proxy's), the HTML page routes, the form-encoded \
                        `/login` and `/logout` browser flow, plain-text `/health`, and the \
                        Prometheus exposition at `/metrics`.",
-        license(name = "MIT", url = "https://github.com/miztertea/nim-proxy/blob/main/LICENSE"),
-        contact(name = "nim-proxy", url = "https://github.com/miztertea/nim-proxy"),
+        license(name = "MIT", url = "https://github.com/wshomesmart/nim-proxy-self/blob/main/LICENSE"),
+        contact(name = "nim-proxy", url = "https://github.com/wshomesmart/nim-proxy-self"),
     ),
     paths(
         crate::api_dashboard,

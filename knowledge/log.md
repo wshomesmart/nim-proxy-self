@@ -6,6 +6,22 @@ description: Append-only record of ingests, decisions, and maintenance passes.
 
 # Log
 
+## [2026-12-15] fix — pin the SBOM scan, gate the root digest, retire stale upstream references
+
+Independent release verification found that the v0.6.7 and v0.6.8 release-page
+SBOMs record a root-package manifest digest that does not resolve in the
+registry (catalog content faithful, workflow-signed, so not tampering — the
+investigation summary and consumption rule live in the [release
+runbook](ops/release.md)). The release workflow now calls a checksum-pinned
+syft directly with the forced registry source and pinned platform, and a
+publish-gate step asserts the SBOM root digest equals the published amd64
+manifest before the release job can run. The same pass repaired deployment
+and governance references still carrying the pre-fork upstream identity
+(compose image, Dockerfile OCI labels, advisory/discussion links, CODEOWNERS,
+CoC contact, OpenAPI contact) while deliberately keeping the README upstream
+attribution and the changelog footer links for pre-fork versions, whose tags
+exist only upstream. See the [deploy runbook](ops/deploy-docker.md).
+
 ## [2026-12-15] ingest — prepare v0.6.8 release metadata
 
 Promoted the security dependency and supply-chain CI notes from Unreleased

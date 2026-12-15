@@ -60,9 +60,9 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement by contacting the
-maintainer, [@miztertea](https://github.com/miztertea), directly on GitHub. For
+maintainer, [@wshomesmart](https://github.com/wshomesmart), directly on GitHub. For
 reports that should stay confidential, use a
-[private security advisory](https://github.com/miztertea/nim-proxy/security/advisories/new).
+[private security advisory](https://github.com/wshomesmart/nim-proxy-self/security/advisories/new).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

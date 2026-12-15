@@ -243,12 +243,39 @@ jobs:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.manifest.outputs.digest }}
           push-to-registry: true
+      # Direct syft invocation instead of anchore/sbom-action: v0.6.7/v0.6.8
+      # shipped SBOMs whose root-package digest did not resolve in the registry
+      # (a scan artifact of the action's environment-dependent source
+      # resolution). Forcing the registry source scheme and the platform makes
+      # the scan deterministic; the assertion below gates any relapse.
       - name: Generate SBOM (SPDX)
-        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
-        with:
-          image: ${{ env.IMAGE }}@${{ steps.manifest.outputs.digest }}
-          format: spdx-json
-          output-file: nim-proxy-sbom.spdx.json
+        env:
+          MANIFEST_DIGEST: ${{ steps.manifest.outputs.digest }}
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/v1.42.3/install.sh \
+            -o syft-install.sh
+          echo "01d0d15aff461f1bc54d1716feb4824341918c4f37e1b6a5a0c0caee2251be67  syft-install.sh" | sha256sum -c -
+          sh syft-install.sh -b /usr/local/bin v1.42.3
+          syft scan "registry:${IMAGE}@${MANIFEST_DIGEST}" \
+            --platform linux/amd64 \
+            -o spdx-json=nim-proxy-sbom.spdx.json
+      - name: Assert SBOM root digest is the published amd64 image
+        env:
+          MANIFEST_DIGEST: ${{ steps.manifest.outputs.digest }}
+        run: |
+          set -euo pipefail
+          root=$(jq -r '.packages[] | select(.SPDXID | startswith("SPDXRef-DocumentRoot"))
+                        | .checksums[] | select(.algorithm == "SHA256") | .checksumValue' nim-proxy-sbom.spdx.json)
+          expected=$(docker buildx imagetools inspect "${IMAGE}@${MANIFEST_DIGEST}" --raw \
+            | jq -r '[.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64") | .digest] | first // empty')
+          if [ -z "$root" ] || [ -z "$expected" ]; then
+            echo "::error::could not read SBOM root checksum or index amd64 child"; exit 1
+          fi
+          if [ "$root" != "${expected#sha256:}" ]; then
+            echo "::error::SBOM root digest $root != published amd64 manifest ${expected#sha256:}"; exit 1
+          fi
+          docker buildx imagetools inspect "${IMAGE}@sha256:${root}" > /dev/null
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: sbom

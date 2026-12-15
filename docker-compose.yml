@@ -2,7 +2,7 @@
 #   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
 services:
   nim-proxy:
-    image: ghcr.io/miztertea/nim-proxy:latest
+    image: ghcr.io/wshomesmart/nim-proxy-self:latest
     restart: unless-stopped
     ports:
       # Bound to loopback by default — reachable only from this host. To expose

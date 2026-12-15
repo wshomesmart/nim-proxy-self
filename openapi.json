@@ -5,11 +5,11 @@
     "description": "The operator surface of nim-proxy: the settings store, user and key management, and the metrics history the dashboard renders. This document is generated from the handlers; regenerate it with `UPDATE_OPENAPI=1 cargo test --test openapi`.\n\nNot covered: the OpenAI-compatible `/v1` passthrough (that contract is the upstream's, not nim-proxy's), the HTML page routes, the form-encoded `/login` and `/logout` browser flow, plain-text `/health`, and the Prometheus exposition at `/metrics`.",
     "contact": {
       "name": "nim-proxy",
-      "url": "https://github.com/miztertea/nim-proxy"
+      "url": "https://github.com/wshomesmart/nim-proxy-self"
     },
     "license": {
       "name": "MIT",
-      "url": "https://github.com/miztertea/nim-proxy/blob/main/LICENSE"
+      "url": "https://github.com/wshomesmart/nim-proxy-self/blob/main/LICENSE"
     },
     "version": "0.6.8"
   },

@@ -9,7 +9,7 @@ timestamp: 2026-07-03T00:00:00Z
 # Cutting a release
 
 `.github/workflows/release.yml` builds a multi-arch (amd64+arm64) image,
-pushes it to `ghcr.io/miztertea/nim-proxy`, signs it with keyless cosign,
+pushes it to `ghcr.io/wshomesmart/nim-proxy-self`, signs it with keyless cosign,
 attests SLSA build provenance, generates an SPDX SBOM, and publishes a GitHub
 Release with the static binaries and the SBOM attached. The downloadable
 assets (tarballs + SBOM) are themselves signed with `cosign sign-blob`, each
@@ -67,23 +67,31 @@ SBOM pulled from the Releases page is verifiable without the registry.
 ## 3. Verify the shipped artifacts
 
 ```sh
-docker pull ghcr.io/miztertea/nim-proxy:X.Y.Z
-docker buildx imagetools inspect ghcr.io/miztertea/nim-proxy:X.Y.Z   # amd64 + arm64
-docker run -d --name rel-smoke -p 127.0.0.1:8000:8000 ghcr.io/miztertea/nim-proxy:X.Y.Z
+docker pull ghcr.io/wshomesmart/nim-proxy-self:X.Y.Z
+docker buildx imagetools inspect ghcr.io/wshomesmart/nim-proxy-self:X.Y.Z   # amd64 + arm64
+docker run -d --name rel-smoke -p 127.0.0.1:8000:8000 ghcr.io/wshomesmart/nim-proxy-self:X.Y.Z
 # boots into setup-required (no store yet); /health is public regardless
 curl -fsS http://127.0.0.1:8000/health && docker logs rel-smoke | head -20  # banner shows vX.Y.Z
 docker rm -f rel-smoke
 
-cosign verify ghcr.io/miztertea/nim-proxy:X.Y.Z \
-  --certificate-identity-regexp 'https://github.com/miztertea/nim-proxy/.github/workflows/release.yml@.*' \
+cosign verify ghcr.io/wshomesmart/nim-proxy-self:X.Y.Z \
+  --certificate-identity-regexp 'https://github.com/wshomesmart/nim-proxy-self/.github/workflows/release.yml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
 # and a downloaded asset against its Sigstore bundle:
 cosign verify-blob nim-proxy-X.Y.Z-linux-amd64.tar.gz \
   --bundle nim-proxy-X.Y.Z-linux-amd64.tar.gz.sigstore.json \
-  --certificate-identity-regexp 'https://github.com/miztertea/nim-proxy/.github/workflows/release.yml@.*' \
+  --certificate-identity-regexp 'https://github.com/wshomesmart/nim-proxy-self/.github/workflows/release.yml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
+
+SBOM consumers: treat the cosign attestation subject as the authoritative
+artifact identity. The SPDX root package's checksum/purl records the digest
+of the linux/amd64 image syft resolved — the release workflow now pins the
+scan to the registry source + platform and asserts the root digest equals the
+published amd64 manifest before anything is published. (v0.6.7 and v0.6.8
+SBOMs predate this gate and carry a root digest that does not resolve in the
+registry; their catalog content is correct, only that field is unusable.)
 
 Also check the GitHub Release page: two `nim-proxy-X.Y.Z-linux-*.tar.gz` assets
 plus `nim-proxy-sbom.spdx.json`, each with its `.sigstore.json` bundle, and
