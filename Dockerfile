@@ -38,8 +38,8 @@ FROM scratch
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="nim-proxy" \
       org.opencontainers.image.description="Rate-limit-aware OpenAI-compatible proxy for NVIDIA NIM with multi-key load balancing" \
-      org.opencontainers.image.source="https://github.com/miztertea/nim-proxy" \
-      org.opencontainers.image.url="https://github.com/miztertea/nim-proxy" \
+      org.opencontainers.image.source="https://github.com/wshomesmart/nim-proxy-self" \
+      org.opencontainers.image.url="https://github.com/wshomesmart/nim-proxy-self" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
 COPY --from=build /app/nim-proxy /nim-proxy

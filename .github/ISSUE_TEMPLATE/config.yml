@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/miztertea/nim-proxy/security/advisories/new
+    url: https://github.com/wshomesmart/nim-proxy-self/security/advisories/new
     about: Please report security issues privately, not as public issues. See SECURITY.md.
   - name: Question or usage help
-    url: https://github.com/miztertea/nim-proxy/discussions
+    url: https://github.com/wshomesmart/nim-proxy-self/discussions
     about: Ask setup, configuration, or "how do I..." questions here.

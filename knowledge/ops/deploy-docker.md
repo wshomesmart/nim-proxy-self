@@ -10,7 +10,7 @@ timestamp: 2026-07-02T00:00:00Z
 
 ```sh
 cp .env.example .env     # deployment vars; PUBLISH_HOST is Compose-only
-docker compose up -d     # pulls ghcr.io/miztertea/nim-proxy:latest (signed, multi-arch)
+docker compose up -d     # pulls ghcr.io/wshomesmart/nim-proxy-self:latest (signed, multi-arch)
 docker ps                # STATUS shows (healthy) via the built-in probe
 docker logs nim-proxy-nim-proxy-1
 ```
